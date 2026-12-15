@@ -1,6 +1,8 @@
 from flask import Flask, jsonify, request
 from dotenv import dotenv_values
 
+from controllers import operation
+
 app = Flask(__name__)
 
 
@@ -30,7 +32,7 @@ def author() -> object:
 def runner() -> object:
     a = request.args.get("a", type=int)
     b = request.args.get("b", type=int)
-    return jsonify({"sum": a + b})
+    return jsonify({"sum": operation(a, b)})
 
 
 if __name__ == "__main__":
