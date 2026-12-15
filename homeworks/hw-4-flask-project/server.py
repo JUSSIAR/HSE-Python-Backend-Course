@@ -1,4 +1,4 @@
-from flask import Flask, jsonify, request
+from flask import Flask, Response, jsonify, request
 from dotenv import dotenv_values
 
 from controllers import operation
@@ -19,17 +19,17 @@ def server_info() -> str:
 
 
 @app.route("/author")
-def author() -> object:
+def author() -> Response:
     author_data = {
-        "name": "Stas",
-        "course": 3,
-        "age": 21,
+        "name": "Alexander",
+        "course": 2,
+        "age": 19,
     }
     return jsonify(author_data)
 
 
 @app.route("/sum")
-def runner() -> object:
+def runner() -> Response:
     a = request.args.get("a", type=int)
     b = request.args.get("b", type=int)
     return jsonify({"sum": operation(a, b)})
